@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>Myanmar Star</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>★</span> Myanmar Star</a>
+    <div class="top-actions">
+      <button id="adminOpen" class="outline">Admin Login</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO</p>
+        <h1>Myanmar Star</h1>
+        <p class="muted">သင်နှစ်သက်တဲ့ ဗီဒီယိုတွေကို တစ်နေရာတည်းမှာ ကြည့်ရှုလိုက်ပါ။</p>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="ဗီဒီယို ရှာရန်..." aria-label="Search videos">
+      <select id="categoryFilter" aria-label="Category">
+        <option value="">အမျိုးအစားအားလုံး</option>
+      </select>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>နောက်ဆုံးတင်ထားသော ဗီဒီယိုများ</h2><span id="videoCount" class="muted"></span></div>
+      <div id="videoGrid" class="video-grid"><p class="muted">ဗီဒီယိုများ ဖတ်နေသည်...</p></div>
+    </section>
+  </main>
+
+  <dialog id="adminDialog">
+    <div class="dialog-head"><h2>Admin Login</h2><button class="x" data-close="adminDialog">×</button></div>
+    <form id="loginForm" class="stack">
+      <input id="email" type="email" placeholder="Admin Email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="primary" type="submit">Login</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="adminPanel">
+    <div class="dialog-head"><h2>Admin Dashboard</h2><button class="x" data-close="adminPanel">×</button></div>
+    <form id="uploadForm" class="stack">
+      <input id="videoTitle" placeholder="ဗီဒီယိုအမည်" required>
+      <input id="videoCategory" placeholder="အမျိုးအစား (ဥပမာ - Music)" required>
+      <textarea id="videoDescription" placeholder="အကြောင်းအရာ (မဖြည့်လည်းရသည်)"></textarea>
+      <label class="file-label">ဗီဒီယိုဖိုင် ရွေးရန်<input id="videoFile" type="file" accept="video/*" required></label>
+      <button class="primary" type="submit">ဗီဒီယို တင်မည်</button>
+      <p id="uploadMessage" class="message"></p>
+    </form>
+    <div class="dialog-head"><h3>တင်ထားသော ဗီဒီယိုများ</h3><button id="logoutButton" class="outline">Logout</button></div>
+    <div id="adminVideoList"></div>
+  </dialog>
+
+  <dialog id="watchDialog" class="watch-dialog">
+    <div class="dialog-head"><h2 id="watchTitle">Video</h2><button class="x" data-close="watchDialog">×</button></div>
+    <video id="player" controls playsinline></video>
+    <p id="watchDescription" class="muted"></p>
+    <a id="downloadLink" class="primary download" href="#" download>Download</a>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
